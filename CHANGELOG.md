@@ -1,5 +1,8 @@
 # CHANGELOG
 
+6.3.2
+- README changes only
+
 6.3.1
 - bump `cheerio` dependency to v1.2.0
 - bump /example-nextjs `next` dependency to 16.4.5

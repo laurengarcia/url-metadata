@@ -11,11 +11,12 @@ Fetch a URL and scrape its metadata using Node.js or the browser. Optional mode 
 ---
 
 ## **Features**
-- **proxy mode** for routing thru unblocking services (optional)
-- **headless javascript rendering** (in proxy mode)
-- **screenshots** (in proxy mode)
-- **parser mode** - pass in an html string or Response object (optional)
-- automatic charset detection & decoding (optional)
+- Supports **ESM, TS (import)** and **CommonJS (require)** builds
+- **Parser mode** - pass in an html string or Response object (optional)
+- **Proxy mode** for routing thru unblocking services (optional)
+- **Headless javascript rendering** (in proxy mode)
+- **Screenshots** (in proxy mode)
+- Automatic charset detection & decoding (optional)
 - [x402](https://www.x402.org/) errors return payment requirements
 - 📫 Actively monitored [Feedback Form](https://forms.gle/UyXmzp596ZYzWCEH8) | [Discord](https://discord.gg/BqVBeeGsc5) | [GitHub](https://github.com/laurengarcia/url-metadata)
 
@@ -170,8 +171,11 @@ const options = {
 
 // Options usage:
 const metadata = await urlMetadata(url, options);
+```
 
-// Alternately, parse a Response object instead:
+### Alternately, parse a Response object or string of HTML instead:
+
+```javascript
 try {
   // fetch the URL in your own code
   const response = await fetch('https://en.wikipedia.org/wiki/WHATWG');
@@ -212,8 +216,8 @@ const metadata = await urlMetadata(null, {
 console.log(metadata);
 ```
 
-### Proxy mode for blocked web pages (403 errors)
-This package is vendor-neutral. Any proxy (unblocking) service works via `proxyUrl` + `proxyParams`. Two vendors are documented below, affiliate links support the author. Want another added? Ask in the [Discord support channel](https://discord.gg/BqVBeeGsc5).
+## Proxy mode for blocked web pages (403 errors)
+This package is vendor-neutral. Any proxy (unblocking) service works via `proxyUrl` + `proxyParams`. Some  vendors are documented below, sponsored links support the author. Want another added? Ask in the [Discord support channel](https://discord.gg/BqVBeeGsc5) or [Feedback Form](https://forms.gle/UyXmzp596ZYzWCEH8).
 
 **More code examples** and notes available in our [Github test suite](https://github.com/laurengarcia/url-metadata/blob/master/test/proxy.test.js).
 
@@ -227,9 +231,9 @@ In proxy mode, `requestHeaders` are sent to the proxy vendor, not the target URL
 
 **Note:** `redirects`, `responseHeaders` and `performance` timing reflect the proxy call, not the target server's actual response. Errors carry `responseHeaders` too, whenever a response was received (absent on network/transport errors). In proxy mode they're the vendor's headers — useful for telling a blocked or failed *target* apart from an error with the proxy vendor itself (bad api key, out of credits, rate limits).
 
-#### 👉 ScraperAPI.com
+### 👉 ScraperAPI.com
 
-[Grab your ScraperAPI key (affiliate link supports the author)](https://docs.scraperapi.com/getting-started/quick-start/grab-your-api-key?fp_ref=lauren37). It's a premium choice for hard-to-get pages.
+[Grab your ScraperAPI key (sponsored link supports the author)](https://docs.scraperapi.com/getting-started/quick-start/grab-your-api-key?fp_ref=lauren37). It's a premium choice for hard-to-get pages.
 
 ScraperAPI's [proxy params list](https://docs.scraperapi.com/control-and-optimization/supported-parameters?fp_ref=lauren37) offers headless javascript rendering via `render: true`, also supports `screenshot: true`. Activate residential and mobile IPs by setting `premium: true`. `ultra_premium: true` activates advanced bypassing mechanisms - can exceed the 60s default, so pass a higher `timeout` option explicitly in that case.
 
@@ -248,24 +252,7 @@ console.log(metadata.responseHeaders['sa-credit-cost']);
 console.log(metadata.responseHeaders['sa-screenshot']);
 ```
 
-#### 👉 ScrapingAnt.com
-
-[Grab your ScrapingAnt API Key (affiliate link supports the author)](https://scrapingant.com/?ref=ztg1mgz). Good choice if you are more price-sensitive.
-
-It works the same way, with its own `proxyUrl` and `proxyParams`. Offers headless javascript rendering by default. Set proxy param `browser: false` to turn it off. You may pass your API key as proxy param `x-api-key` or send it as a header for extra security and privacy. Set `proxy_type` to `residential` for pages that are more difficult (default is `datacenter`).
-
-ScrapingAnt [status codes and error list](https://docs.scrapingant.com/errors?ref=ztg1mgz) is here.
-
-```javascript
-const metadata = await urlMetadata('https://hardto.get', {
-  proxyUrl: 'https://api.scrapingant.com/v2/general',
-  proxyParams: {
-    'x-api-key': '<YOUR_API_KEY>'
-  }
-});
-```
-
-### Performance Tuning
+## Performance Tuning
 
 This package has powerful levers for optimizing the amount of processing that takes place for each target URL *and* for reducing response sizes. By default every metadata field is extracted and returned. Pass the `fields` option an array to narrow that down. The response only includes what you list, and the extractors for everything else never run.
 
@@ -285,7 +272,7 @@ const metadata = await urlMetadata(url, {
 });
 ```
 
-#### The `network` group: a fast, universal probe
+### The `network` group: a fast, universal probe
 
 `network` resolves as soon as the response **headers** arrive and **never downloads the response body**. A cheap way to check status, redirect chain, and timing without fetching the whole page.
 
@@ -329,7 +316,7 @@ The object consists of key/value pairs as strings, with exceptions:
 'citation_author': ["Arlitsch, Kenning", "OBrien, Patrick"],
 ```
 
-### TypeScript
+## TypeScript
 
 See `index.d.ts` for the full field catalog and the other exported interfaces: `Options`, `HreflangTag`, `FaviconTag`, `Heading`, `ImgTag`, `RedirectHop`, and `UrlMetadataError`.
 
@@ -360,11 +347,12 @@ partial['og:title'];        // string | undefined
 partial.responseStatusCode; // number | undefined
 ```
 
-### Troubleshooting
+## Troubleshooting
 
 **⛔ Issue: Returns `404`, `403` errors or a CAPTCHA form.** Your fetch request may have been blocked by the target server because it suspects you are a bot or scraper. This package has a built-in proxy mode you can use for hard-to-get pages, see "Proxy Mode" section above.
 
-**⛔ Issue: ERR_REQUIRE_ESM.** You're on a Node.js version below 20.19 (or 22.0–22.11). Upgrade Node, or use url-metadata@5.12.0.
+**⛔ Issue: ERR_REQUIRE_ESM** when calling require('url-metadata').
+require() is still supported. url-metadata ships as ESM, and Node.js can require() ESM packages in v20.19+, v22.12+, and v23+. Older versions can't (below 20.19, or 22.0–22.11), so they throw this error. Fix: upgrade Node.js, or install url-metadata@5.12.1 if you can't upgrade.
 
 **⛔ Issue: `No fetch implementation found`.** You're in either an older browser that doesn't have the native `fetch` API or a Node.js environment that doesn't support `node-fetch`. File a GitHub issue or try dowgrading to `url-metadata` version 5.12.0 for Node.js v18 support, or version 2.5.0 which uses the now-deprecated `request` module.
 
