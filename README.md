@@ -51,7 +51,7 @@ More details below. To report a bug or request a feature please open an issue or
 
 
 ## Install
-Works with Node.js versions `^20.19` or `>=22.12.0`, or in the browser when bundled. Try version 5.12.0 if you need backward compatibility with Node.js `>=18.17`. Example build configs available in the [GitHub repo](https://github.com/laurengarcia/url-metadata) `/example-*` dirs: Next.js, Vite and Webpack (see `/example-typescript`).
+Works with Node.js versions `^20.19` or `>=22.12.0`, or in the browser when bundled. Try version 5.12.x if you need backward compatibility with Node.js `>=18.17`. Example build configs available in the [GitHub repo](https://github.com/laurengarcia/url-metadata) `/example-*` dirs: Next.js, Vite and Webpack (see `/example-typescript`).
 
 ```
 npm install url-metadata --save
@@ -352,9 +352,9 @@ partial.responseStatusCode; // number | undefined
 **⛔ Issue: Returns `404`, `403` errors or a CAPTCHA form.** Your fetch request may have been blocked by the target server because it suspects you are a bot or scraper. This package has a built-in proxy mode you can use for hard-to-get pages, see "Proxy Mode" section above.
 
 **⛔ Issue: ERR_REQUIRE_ESM** when calling require('url-metadata').
-require() is still supported. url-metadata ships as ESM, and Node.js can require() ESM packages in v20.19+, v22.12+, and v23+. Older versions can't (below 20.19, or 22.0–22.11), so they throw this error. Fix: upgrade Node.js, or install url-metadata@5.12.1 if you can't upgrade.
+require() is still supported. url-metadata ships as ESM, and Node.js can require() ESM packages in v20.19+, v22.12+, and v23+. Older versions can't (below 20.19, or 22.0–22.11), so they throw this error. Fix: upgrade Node.js, or install url-metadata@5.12.x if you can't upgrade.
 
-**⛔ Issue: `No fetch implementation found`.** You're in either an older browser that doesn't have the native `fetch` API or a Node.js environment that doesn't support `node-fetch`. File a GitHub issue or try dowgrading to `url-metadata` version 5.12.0 for Node.js v18 support, or version 2.5.0 which uses the now-deprecated `request` module.
+**⛔ Issue: `No fetch implementation found`.** You're in either an older browser that doesn't have the native `fetch` API or a Node.js environment that doesn't support `node-fetch`. File a GitHub issue or try dowgrading to `url-metadata` version 5.12.x for Node.js v18 support, or version 2.5.0 which uses the now-deprecated `request` module.
 
 **⛔ Issue: Proxy mode throws `unsupported content type` errors.** This is expected behavior when you use a proxy url or proxy params that produce anything other than HTML. See "Proxy Mode" section above.
 
