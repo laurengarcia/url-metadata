@@ -21,6 +21,7 @@ ___
 - [ ] `npm run test` on the new PR branch
 - [ ] `squash and merge` PR to master
 - [ ] switch to master, `git pull origin master` then `npm run test`
+  - [ ] optional: spot-test with `npx jest test/<spot-check>.test.js`
 - [ ] optional: test examples against packed local .tgz file
   - [ ] `npm pack`
   - [ ] `cd /example-typescript` then `npm install ../url-metadata-<version>.tgz`
@@ -33,9 +34,9 @@ ___
     - [ ] test against older engine versions
     - [ ] ensure any new deps work too: `$ npm view <new package> engines`
 - [ ] package.json: bump version, push commit to master
-- [ ] git tag new version of master
+- [ ] `npm publish ./` or `npm publish ./ --tag latest-5` for 5.x.x line
+- [ ] git tag new version
         `$ git pull origin master`
         `$ npm run test`
         `$ git tag 1.0`
         `$ git push origin 1.0`
-- [ ] `npm publish ./`
