@@ -1,5 +1,8 @@
 # CHANGELOG
 
+5.12.3
+- bugfix issue #121, PR #129: keep responseBody when includeResponseBody is set with fields
+
 5.12.2
 - README changes only
 
